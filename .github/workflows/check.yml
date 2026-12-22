@@ -1,0 +1,26 @@
+name: Forever addon checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 14 * * 3'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y lua5.1
+      - run: lua5.1 tests/summonscout.lua
+      - run: |
+          set -eu
+          version=$(awk '/^## Version/ {print $3}' SummonScout/SummonScout.toc)
+          unzip -q "downloads/SummonScout-$version.zip" -d "$RUNNER_TEMP/package"
+          diff -r SummonScout "$RUNNER_TEMP/package/SummonScout"
+      - if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python3 tests/build.py

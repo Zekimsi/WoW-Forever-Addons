@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a problem with a WoW Forever addon.
+title: "[Bug] "
+body:
+  - type: input
+    id: addon
+    attributes:
+      label: Addon and version
+      placeholder: SummonScout 1.0.1
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: WoW Forever build
+      description: Run /dump GetBuildInfo() in game.
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: What happened and how can we reproduce it?
+      description: Include steps, expected behavior and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Lua error or other details
+      description: Remove player names, private chat, account details and personal information.
+      render: text

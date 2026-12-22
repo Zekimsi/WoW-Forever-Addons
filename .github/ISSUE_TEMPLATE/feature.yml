@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an improvement or a new addon.
+title: "[Feature] "
+body:
+  - type: input
+    id: addon
+    attributes:
+      label: Addon name or new addon idea
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should it work in game?
+    validations:
+      required: true

@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: SummonScout
+## Notes: Find warlocks by zone and request a summon. /sscout
+## Version: 1.0.1
+## SavedVariablesPerCharacter: SummonScoutDB
+Places.lua
+Core.lua
+Window.lua
