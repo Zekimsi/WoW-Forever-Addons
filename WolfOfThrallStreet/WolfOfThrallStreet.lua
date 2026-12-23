@@ -236,12 +236,14 @@ local function install(browse)
     clear:SetText("Clear")
     clear:Hide()
     local clearing
+    local cancelQueue = WolfOfThrallStreetBuyQueue and WolfOfThrallStreetBuyQueue(browse,startLoading)
     local function updateRange(force)
         if clearing then return end
         local lo, hi = tonumber(low:GetText()), tonumber(high:GetText())
         local from, to = readGold(priceLow), readGold(priceHigh)
         local off = tonumber(under:GetText())
         if force ~= true and minimum == lo and maximum == hi and goldMin == from and goldMax == to and discount == off then return end
+        if cancelQueue then cancelQueue() end
         discount = off
         local badDiscount = off and (off > 100 or not (AHledgerAPI and AHledgerAPI.GetMedian))
         under:SetTextColor(1, badDiscount and 0.25 or 1, badDiscount and 0.25 or 1)

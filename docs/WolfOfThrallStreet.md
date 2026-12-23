@@ -6,12 +6,20 @@ Click **Available**, **Median / % off** or **Flip Outlook** to load remaining pa
 
 ## Features
 
+- **Price-limited buy queue.** Review matching auctions, confirm each buyout with **Queue Prompts**, or fill a commodity quantity for Blizzard’s Buy button.
 - **Quantity and price filters.** Set minimum and maximum stock counts or gold prices, or leave either end open.
 - **Discount search.** Set a minimum percentage below the AHledger median and sort the biggest discounts first.
 - **Flip Outlook.** Sort by estimated resale potential or show just one rating, such as Favorable or No margin.
 - **Automatic page loading.** Sort by Available, Median / % off, or Flip Outlook to load the remaining results without scrolling.
 - **Seven-day price chart.** Hover over an item to check recent prices and estimated margin when data is available.
 - **Adjustable auction window.** Drag the window, widen the results, change the scale, or switch crowded tabs to a dropdown.
+
+## Buy queue in 2.2.5
+
+1. Open an item on the **Buy** tab. Enter a maximum price per unit. **5** or **5s** means five silver, **25c** means 25 copper and **2g** means two gold. The limit includes the exact price. It is not a total spending budget.
+2. Click **Review** to check the matching quantity and total. For a broader search, use **Scan** on the results page, then **Open item** and review that item.
+3. For individual auctions, choose **Queue Prompts** to open Blizzard’s confirmation for each matching auction. Check each price and click **Accept**. **Cancel** or **Stop** ends the queue. Alternatively, choose **Select Next** and use Blizzard’s **Buyout** button. The next qualifying row is selected after a successful purchase.
+4. For commodities, choose **Fill Quantity**. Verify the current quantity and total in Blizzard’s window before clicking **Buy**. If prices change, review again.
 
 ## Screenshots
 

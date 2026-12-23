@@ -1,10 +1,11 @@
 ## Interface: 16001
 ## Title: The Wolf of Thrall Street
-## Notes: Browse filters, Flip Outlook and AHledger discount sorting, seven-day history, width and scale.
-## Version: 2.1.1
+## Notes: Price-limited buy queue, browse filters, Flip Outlook and AHledger discount sorting, seven-day history, width and scale.
+## Version: 2.2.5
 ## OptionalDeps: AHledger
 ## SavedVariables: ForeverAvailableSortScale, ForeverAvailableSortPosition, ForeverAvailableSortShowTabs, ForeverAvailableSortWidth, ForeverAvailableHideHistory
 
+BuyQueue.lua
 Insights.lua
 WolfOfThrallStreet.lua
 TabMenu.lua

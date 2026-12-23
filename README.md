@@ -8,14 +8,15 @@ Each addon has its own folder. Copy only the folder containing its matching .toc
 
 Open with `/sscout` or the minimap button. Choose a destination, click **Find warlocks**, submit the prepared **/who** command in chat and review the list before sending. Use **Read Who list** only after the results refresh. **Stop** cancels the queue.
 
-## The Wolf of Thrall Street 2.1.1
+## The Wolf of Thrall Street 2.2.5
 
-[Download the installation ZIP](https://github.com/Zekimsi/WoW-Forever-Addons/raw/refs/heads/main/downloads/WolfOfThrallStreet-2.1.1.zip) · [Guide and upgrade instructions](docs/WolfOfThrallStreet.md)
+[Download the installation ZIP](https://github.com/Zekimsi/WoW-Forever-Addons/raw/refs/heads/main/downloads/WolfOfThrallStreet-2.2.5.zip) · [Guide and upgrade instructions](docs/WolfOfThrallStreet.md)
 
 Compare listings on the Buy tab before spending gold. Purchases and reposts are manual.
 
 ### Features
 
+- **Price-limited buy queue.** Review matching auctions, confirm each buyout with **Queue Prompts**, or fill a commodity quantity for Blizzard’s Buy button.
 - **Quantity and price filters.** Set minimum and maximum stock counts or gold prices, or leave either end open.
 - **Discount search.** Set a minimum percentage below the AHledger median and sort the biggest discounts first.
 - **Flip Outlook.** Sort by estimated resale potential or show just one rating, such as Favorable or No margin.
