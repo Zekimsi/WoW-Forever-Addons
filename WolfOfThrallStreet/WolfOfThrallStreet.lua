@@ -265,7 +265,10 @@ local function install(browse)
         list:Reset()
     end
     -- Keep the selector off the footer so the price boxes fit at minimum width.
-    local selector = CreateFrame("Button",nil,browse,"UIPanelButtonTemplate")
+    local selector = CreateFrame("Button",nil,AuctionHouseFrame,"UIPanelButtonTemplate")
+    selector:SetFrameStrata("DIALOG")
+    selector:SetShown(browse:IsVisible())
+    browse:HookScript("OnShow",function() selector:Show() end)
     selector:SetSize(148,20)
     selector:SetPoint("TOPRIGHT",AuctionHouseFrame,"TOPRIGHT",-44,-4)
     selector:SetFrameLevel(AuctionHouseFrame:GetFrameLevel()+14)
@@ -298,7 +301,7 @@ local function install(browse)
     menu:SetScript("OnEvent",function(self)
         if not self:IsMouseOver() and not selector:IsMouseOver() then self:Hide() end
     end)
-    browse:HookScript("OnHide",function() menu:Hide() end)
+    browse:HookScript("OnHide",function() menu:Hide() selector:Hide() end)
     local function clearRange()
         clearing = true
         for _, field in ipairs(fields) do

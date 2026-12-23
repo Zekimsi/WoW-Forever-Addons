@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: The Wolf of Thrall Street
 ## Notes: Browse filters, Flip Outlook and AHledger discount sorting, seven-day history, width and scale.
-## Version: 2.1.0
+## Version: 2.1.1
 ## OptionalDeps: AHledger
 ## SavedVariables: ForeverAvailableSortScale, ForeverAvailableSortPosition, ForeverAvailableSortShowTabs, ForeverAvailableSortWidth, ForeverAvailableHideHistory
 

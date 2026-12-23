@@ -1,7 +1,9 @@
 -- Width changes only the browse layout. Leave fixed-size sell and addon views alone.
 local function widthControl(ah, browse)
     local list = browse.ItemList
-    local slider = CreateFrame("Slider", nil, browse)
+    -- The portrait frame draws a separate title layer over browse children.
+    local slider = CreateFrame("Slider", nil, ah)
+    slider:SetFrameStrata("DIALOG")
     slider:SetFrameLevel(ah:GetFrameLevel() + 12)
     slider:SetSize(110, 18)
     slider:SetPoint("TOPLEFT", ah, "TOPLEFT", 116, -5)
@@ -34,6 +36,7 @@ local function widthControl(ah, browse)
         list:DirtyScrollFrame()
     end
     local function apply()
+        slider:Show()
         local percent = math.min(175,math.max(100,tonumber(ForeverAvailableSortWidth) or 135))
         slider:SetValue(percent)
         value:SetText(percent.."%")
@@ -50,8 +53,8 @@ local function widthControl(ah, browse)
     list.ScrollBox:HookScript("OnSizeChanged",function() C_Timer.After(0,layout) end)
     hooksecurefunc(ah,"SetScale",function() if browse:IsVisible() then apply() end end)
     browse:HookScript("OnShow",apply)
-    browse:HookScript("OnHide",function() ah:SetWidth(base) end)
-    if browse:IsVisible() then apply() end
+    browse:HookScript("OnHide",function() slider:Hide() ah:SetWidth(base) end)
+    if browse:IsVisible() then apply() else slider:Hide() end
 end
 
 local DAY = 86400
