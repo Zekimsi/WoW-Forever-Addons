@@ -179,7 +179,7 @@ local function outlook(row,now,compact)
     end
     local label="|cff"..color..grade.."|r"
     if compact then
-        return {label=label,rank=ranks[grade],supply=cover or math.huge,
+        return {grade=grade,label=label,rank=ranks[grade],supply=cover or math.huge,
             roi=margin and margin/price or 0,price=row.minPrice,qty=qty,id=id,expires=now+60}
     end
     local detail = "Buy "..money(price).."   /   "..source.." "..money(target)

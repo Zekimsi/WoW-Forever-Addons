@@ -8,11 +8,11 @@ Each addon has its own folder. Copy only the folder containing its matching .toc
 
 Open with `/sscout` or the minimap button. Choose a destination, click **Find warlocks**, submit the prepared **/who** command in chat and review the list before sending. Use **Read Who list** only after the results refresh. **Stop** cancels the queue.
 
-## The Wolf of Thrall Street 2.0.1
+## The Wolf of Thrall Street 2.1.0
 
-[Download the installation ZIP](https://github.com/Zekimsi/WoW-Forever-Addons/raw/refs/heads/main/downloads/WolfOfThrallStreet-2.0.1.zip) · [Guide and upgrade instructions](docs/WolfOfThrallStreet.md)
+[Download the installation ZIP](https://github.com/Zekimsi/WoW-Forever-Addons/raw/refs/heads/main/downloads/WolfOfThrallStreet-2.1.0.zip) · [Guide and upgrade instructions](docs/WolfOfThrallStreet.md)
 
-Filter auction listings by quantity, price and discount from AHledger's median. Click **Flip Outlook** to rank results, then hover an item to review sales history and estimated margins. All purchases are manual.
+Filter auction listings by Flip Outlook, quantity, price and rounded discount from AHledger's median. Click **Flip Outlook** to rank results, then hover an item to review sales history and estimated margins. All purchases are manual.
 
 ## Feedback
 

@@ -4,6 +4,12 @@ Open **Buy** and search for an item or category. Try Available 1 to 5, Gold 1 to
 
 Click **Available**, **Median / % off** or **Flip Outlook** to load remaining pages and sort them. Click again to reverse. Loading respects the auction house throttle. Purchases and reposts are manual.
 
+## Filters in 2.1.0
+
+Use **All outlooks** in the upper-right corner to select **Favorable**, **Uncertain**, **Low**, **No margin** or **Unknown**. Select **All outlooks** again to keep your other filters, or use **Clear** to reset everything.
+
+The discount filter matches AHledger's whole-number display. For example, a listing at 1 copper against a 1 gold median is 99.99% below the median. It displays as **100% under** and now passes a minimum of 100. The listing still costs 1 copper.
+
 ## Reading the results
 
 - [AHledger](https://ahledger.com) supplies the median and estimated daily sales. Its browse column option controls the visible median and percentage. Discount filtering excludes items without a known median.

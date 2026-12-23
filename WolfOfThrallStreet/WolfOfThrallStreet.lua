@@ -154,14 +154,17 @@ local function install(browse)
 
     -- Filter the display provider only. Blizzard still appends pages to
     -- the complete browseResults array and counts all rows for pagination.
-    local minimum, maximum, goldMin, goldMax, discount, matches
+    local minimum, maximum, goldMin, goldMax, discount, matches, outlook
     local function filtering()
-        return minimum or maximum or goldMin or goldMax or discount
+        return minimum or maximum or goldMin or goldMax or discount or outlook
     end
     local function discountMatches(row)
         if not discount then return true end
         local median = medianFor(row)
-        return median and row.minPrice * 100 <= median * (100 - discount)
+        if not median or row.minPrice > median then return false end
+        -- Match AHledger's whole-percent display, including its rounding at ties.
+        local pct = (median - row.minPrice) / median * 100
+        return tonumber(string.format("%.0f", pct)) >= discount
     end
     -- Compare the displayed minimum price in integer copper.
     local function readGold(field)
@@ -181,11 +184,13 @@ local function install(browse)
     local originalEntry, originalCount = list.getEntry, list.getNumEntries
     local function filteredCount()
         matches = {}
+        local now = outlook and time()
         for i = 1, originalCount() do
             local row = originalEntry(i)
             local q = row and row.totalQuantity
             if q and (not minimum or q >= minimum) and (not maximum or q <= maximum)
-                and priceMatches(row) and discountMatches(row) then
+                and priceMatches(row) and discountMatches(row)
+                and (not outlook or (WolfOfThrallStreetFlipCellMixin.Score(row,now).grade or "Unknown") == outlook) then
                 matches[#matches + 1] = row
             end
         end
@@ -215,7 +220,7 @@ local function install(browse)
     under:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText("Minimum percent below AHledger median")
-        GameTooltip:AddLine("Enter 50 for at least 50% off. Uses exact prices and excludes items without a median. Leave blank for all prices.", 1, 1, 1, true)
+        GameTooltip:AddLine("Uses AHledger's rounded percentage. 100 includes listings rounded to 100% under. Leave blank for all prices.", 1, 1, 1, true)
         if AHledgerAPI and AHledgerAPI.GetMedian then
             GameTooltip:AddLine(AHledgerAPI.CREDIT or "Prices from AHledger (ahledger.com)")
         else
@@ -231,12 +236,12 @@ local function install(browse)
     clear:SetText("Clear")
     clear:Hide()
     local clearing
-    local function updateRange()
+    local function updateRange(force)
         if clearing then return end
         local lo, hi = tonumber(low:GetText()), tonumber(high:GetText())
         local from, to = readGold(priceLow), readGold(priceHigh)
         local off = tonumber(under:GetText())
-        if minimum == lo and maximum == hi and goldMin == from and goldMax == to and discount == off then return end
+        if force ~= true and minimum == lo and maximum == hi and goldMin == from and goldMax == to and discount == off then return end
         discount = off
         local badDiscount = off and (off > 100 or not (AHledgerAPI and AHledgerAPI.GetMedian))
         under:SetTextColor(1, badDiscount and 0.25 or 1, badDiscount and 0.25 or 1)
@@ -259,6 +264,41 @@ local function install(browse)
         end
         list:Reset()
     end
+    -- Keep the selector off the footer so the price boxes fit at minimum width.
+    local selector = CreateFrame("Button",nil,browse,"UIPanelButtonTemplate")
+    selector:SetSize(148,20)
+    selector:SetPoint("TOPRIGHT",AuctionHouseFrame,"TOPRIGHT",-44,-4)
+    selector:SetFrameLevel(AuctionHouseFrame:GetFrameLevel()+14)
+    selector:SetText("All outlooks")
+    local arrow = selector:CreateTexture(nil,"OVERLAY")
+    arrow:SetTexture("Interface\\ChatFrame\\UI-ChatIcon-ScrollDown-Up")
+    arrow:SetSize(16,16)
+    arrow:SetPoint("RIGHT",-3,0)
+    local menu = CreateFrame("Frame",nil,selector)
+    menu:SetFrameStrata("DIALOG")
+    menu:SetPoint("TOP",selector,"BOTTOM",0,-1)
+    menu:SetSize(148,138)
+    menu:Hide()
+    local function choose(value)
+        menu:Hide()
+        outlook = value
+        selector:SetText(value and ("Flip: "..value) or "All outlooks")
+        updateRange(true)
+    end
+    for index,name in ipairs({"All outlooks","Favorable","Uncertain","Low","No margin","Unknown"}) do
+        local option = CreateFrame("Button",nil,menu,"UIPanelButtonTemplate")
+        option:SetSize(148,23)
+        option:SetPoint("TOP",menu,"TOP",0,-23*(index-1))
+        option:SetText(name)
+        option:SetScript("OnClick",function() choose(index > 1 and name or nil) end)
+    end
+    selector:SetScript("OnClick",function() menu:SetShown(not menu:IsShown()) end)
+    menu:SetScript("OnShow",function(self) self:RegisterEvent("GLOBAL_MOUSE_DOWN") end)
+    menu:SetScript("OnHide",function(self) self:UnregisterEvent("GLOBAL_MOUSE_DOWN") end)
+    menu:SetScript("OnEvent",function(self)
+        if not self:IsMouseOver() and not selector:IsMouseOver() then self:Hide() end
+    end)
+    browse:HookScript("OnHide",function() menu:Hide() end)
     local function clearRange()
         clearing = true
         for _, field in ipairs(fields) do
@@ -266,7 +306,7 @@ local function install(browse)
             field:ClearFocus()
         end
         clearing = false
-        updateRange()
+        choose(nil)
     end
     clear:SetScript("OnClick", clearRange)
     for index, field in ipairs(fields) do

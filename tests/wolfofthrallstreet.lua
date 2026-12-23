@@ -15,15 +15,15 @@ dofile(path .. "Insights.lua")
 local score = WolfOfThrallStreetFlipCellMixin.Score
 local row = {itemKey={itemID=1}, totalQuantity=2, minPrice=4000}
 local best = score(row, now)
-assert(best.rank==4 and best.supply==0.4)
+assert(best.grade=="Favorable" and best.rank==4 and best.supply==0.4)
 assert(best.roi==(8550-4000)/4000)
 row.totalQuantity=50
-assert(score(row,now).rank==2)
+assert(score(row,now).grade=="Low" and score(row,now).rank==2)
 row.minPrice=8600
-assert(score(row,now).rank==1)
+assert(score(row,now).grade=="No margin" and score(row,now).rank==1)
 row.minPrice=4000
 row.itemKey.itemID=2
-assert(not score(row,now).rank)
+assert(score(row,now).grade=="Unknown" and not score(row,now).rank)
 row.itemKey.itemID=3
-assert(not score(row,now).rank)
+assert(score(row,now).grade=="Unknown" and not score(row,now).rank)
 print("The Wolf of Thrall Street outlook tests passed")
