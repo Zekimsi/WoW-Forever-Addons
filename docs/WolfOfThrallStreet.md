@@ -4,6 +4,23 @@ Open **Buy** and search for an item or category. Try Available 1 to 5, Gold 1 to
 
 Click **Available**, **Median / % off** or **Flip Outlook** to load remaining pages and sort them. Click again to reverse. Loading respects the auction house throttle. Purchases and reposts are manual.
 
+## Features
+
+- **Quantity and price filters.** Set minimum and maximum stock counts or gold prices, or leave either end open.
+- **Discount search.** Set a minimum percentage below the AHledger median and sort the biggest discounts first.
+- **Flip Outlook.** Sort by estimated resale potential or show just one rating, such as Favorable or No margin.
+- **Automatic page loading.** Sort by Available, Median / % off, or Flip Outlook to load the remaining results without scrolling.
+- **Seven-day price chart.** Hover over an item to check recent prices and estimated margin when data is available.
+- **Adjustable auction window.** Drag the window, widen the results, change the scale, or switch crowded tabs to a dropdown.
+
+## Screenshots
+
+![Auction results sorted by Flip Outlook with the rating menu open and width set to 135%](WolfMenu.png)
+
+| Favorable listings only | Seven-day listing history and estimated margin |
+| --- | --- |
+| [![Filtered results showing only Favorable items](WolfFiltered.png)](WolfFiltered.png) | [![Hover panel showing Auctionator listing lows and estimated return after the auction cut](WolfHistory.png)](WolfHistory.png) |
+
 ## What changed in 2.1.1
 
 The Width slider and Flip Outlook dropdown are visible again on the Buy tab. Both hide when you switch away from Browse Auctions.

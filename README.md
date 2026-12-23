@@ -12,7 +12,25 @@ Open with `/sscout` or the minimap button. Choose a destination, click **Find wa
 
 [Download the installation ZIP](https://github.com/Zekimsi/WoW-Forever-Addons/raw/refs/heads/main/downloads/WolfOfThrallStreet-2.1.1.zip) · [Guide and upgrade instructions](docs/WolfOfThrallStreet.md)
 
-Filter auction listings by Flip Outlook, quantity, price and rounded discount from AHledger's median. Click **Flip Outlook** to rank results, then hover an item to review sales history and estimated margins. All purchases are manual.
+Compare listings on the Buy tab before spending gold. Purchases and reposts are manual.
+
+### Features
+
+- **Quantity and price filters.** Set minimum and maximum stock counts or gold prices, or leave either end open.
+- **Discount search.** Set a minimum percentage below the AHledger median and sort the biggest discounts first.
+- **Flip Outlook.** Sort by estimated resale potential or show just one rating, such as Favorable or No margin.
+- **Automatic page loading.** Sort by Available, Median / % off, or Flip Outlook to load the remaining results without scrolling.
+- **Seven-day price chart.** Hover over an item to check recent prices and estimated margin when data is available.
+- **Adjustable auction window.** Drag the window, widen the results, change the scale, or switch crowded tabs to a dropdown.
+
+### Screenshots
+
+![Auction results sorted by Flip Outlook with the rating menu open and width set to 135%](docs/WolfMenu.png)
+
+| Favorable listings only | Seven-day listing history and estimated margin |
+| --- | --- |
+| [![Filtered results showing only Favorable items](docs/WolfFiltered.png)](docs/WolfFiltered.png) | [![Hover panel showing Auctionator listing lows and estimated return after the auction cut](docs/WolfHistory.png)](docs/WolfHistory.png) |
+
 
 ## Feedback
 
