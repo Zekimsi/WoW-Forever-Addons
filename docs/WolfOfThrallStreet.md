@@ -23,6 +23,16 @@ Click **Available**, **Median / % off** or **Flip Outlook** to load remaining pa
 
 ## Screenshots
 
+**Queue Prompts** opens Blizzard’s confirmation for each eligible auction. Here, a 2g limit includes boots listed at 1g 72s. Check the price before accepting.
+
+![Nightshade Boots buyout confirmation and the queue review for a two-gold limit](WolfQueuePrompts.png)
+
+**Fill Quantity** selects 253 potions at 30 copper each or less, totaling 66s 13c. The highlighted rows stop before the 44c tier. Click Buy only after checking the total.
+
+![Five qualifying price tiers and 253 Minor Rejuvenation Potions selected in the Buy window](WolfFillQuantity.png)
+
+*Each example pairs the review bar with the resulting in-game screen.*
+
 ![Auction results sorted by Flip Outlook with the rating menu open and width set to 135%](WolfMenu.png)
 
 | Favorable listings only | Seven-day listing history and estimated margin |
